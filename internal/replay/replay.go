@@ -155,9 +155,6 @@ func (r *Recorder) Stats() Stats {
 func (r *Recorder) Keys() []string {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if len(r.keys) == 0 {
-		return nil
-	}
 	out := make([]string, 0, len(r.keys))
 	for k := range r.keys {
 		out = append(out, k)
